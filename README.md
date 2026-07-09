@@ -76,24 +76,6 @@ const pritheev = {
 <!-- ░░░░░░░░░░░░░░░  ANIMATED DIVIDER  ░░░░░░░░░░░░░░░ -->
 <img width="100%" src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" alt="divider" />
 
-<!-- ░░░░░░░░░░░░░░░  GITHUB STATS  ░░░░░░░░░░░░░░░ -->
-## `> git log --stat`
-
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=PritheevLingeswaran&show_icons=true&include_all_commits=true&count_private=true&rank_icon=percentile&hide_border=true&bg_color=0d1117&title_color=00f5d4&icon_color=00f5d4&text_color=c9d1d9" alt="github stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=PritheevLingeswaran&layout=compact&langs_count=8&hide_border=true&bg_color=0d1117&title_color=00f5d4&text_color=c9d1d9" alt="top languages" />
-
-<br/>
-
-<img src="https://streak-stats.demolab.com?user=PritheevLingeswaran&hide_border=true&background=0D1117&stroke=00f5d4&ring=00f5d4&fire=39ff14&currStreakLabel=00f5d4&sideLabels=c9d1d9&dates=8b949e&currStreakNum=ffffff&sideNums=ffffff&titleColor=00f5d4" alt="streak stats" />
-
-<br/><br/>
-
-<img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=PritheevLingeswaran&custom_title=Contribution%20Telemetry&bg_color=0d1117&color=00f5d4&line=00f5d4&point=ffffff&area=true&area_color=00f5d4&hide_border=true" alt="activity graph" />
-
-</div>
-
 <!-- ░░░░░░░░░░░░░░░  TROPHIES  ░░░░░░░░░░░░░░░ -->
 ## `> achievements --unlock`
 
