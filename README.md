@@ -28,7 +28,7 @@
 <!-- ░░░░░░░░░░░░░░░  ABOUT  ░░░░░░░░░░░░░░░ -->
 ## `> whoami`
 
-```ts
+
 const pritheev = {
   role:      "B.Tech CSE Student (3rd year)",
   focus:     ["AI / ML", "NLP & LLMs", "Data pipelines", "Production-grade ML"],
