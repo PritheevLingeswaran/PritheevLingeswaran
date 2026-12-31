@@ -35,7 +35,7 @@ CHATS = [
      ["Open source", "Hackathons", "LLM evaluation", "Data pipelines"]),
 ]
 
-# Red oxide floor, rice flour, turmeric: the colours of a kolam.
+# Red oxide, rice white and turmeric.
 GROUND, DEEP, RICE, TURMERIC = "#7d2a1c", "#66200f", "#fff6e9", "#ffc845"
 
 # ---------------------------------------------------------------- text
@@ -346,44 +346,9 @@ def pipeline(d):
     return "".join(out)
 
 
-# ---------------------------------------------------------------- kolam
-
-COLS, ROWS, CELL = 17, 4, 46    # no common factor, so one line visits every dot
-
-
-def kolam(d):
-    ox, oy = (880 - COLS * CELL) / 2, (264 - ROWS * CELL) / 2
-
-    def fold(v, size):                      # bounce off the edges
-        v %= 2 * size
-        return v if v <= size else 2 * size - v
-
-    pts, fine = [], 12
-    for i in range(2 * COLS * ROWS * fine):
-        x, y = fold(i / fine + 0.5, COLS), fold(i / fine, ROWS)
-        # bow the line away from the dot it is passing, fully round at the rim
-        dx, dy = x % 1 - 0.5, y % 1 - 0.5
-        reach = math.hypot(dx, dy)
-        rim = min(x, COLS - x, y, ROWS - y)
-        bow = 0.5 + 0.5 * max(0, 1 - rim / 0.5)
-        k = 1 + bow * (0.5 - reach) / reach
-        pts.append((ox + (x - dx + dx * k) * CELL, oy + (y - dy + dy * k) * CELL))
-    path = f"M{n((pts[-1][0] + pts[0][0]) / 2)} {n((pts[-1][1] + pts[0][1]) / 2)}"
-    for a, b in zip(pts, pts[1:] + pts[:1]):
-        path += f"Q{n(a[0])} {n(a[1])} {n((a[0] + b[0]) / 2)} {n((a[1] + b[1]) / 2)}"
-    path += "Z"
-    dots = "".join(f'<circle cx="{n(ox + (c + .5) * CELL)}" cy="{n(oy + (r + .5) * CELL)}" r="3.6"/>'
-                   for c in range(COLS) for r in range(ROWS))
-    line = d.el("path", {"d": path, "fill": "none", "stroke": RICE, "stroke-width": 3, "stroke-linejoin": "round",
-                         "pathLength": 1, "stroke-dasharray": "1 2"},
-                {"stroke-dashoffset": [(0.6, 1), (15, 0)], "opacity": [(0.59, 0), (0.6, 1), (19, 1), (19.8, 0)]})
-    return f'<g fill="{TURMERIC}">{dots}</g>{line}'
-
-
 for name, title, h, dur, still_at, fn in (
     ("hero", "Pritheev Lingeswaran: a question finds its nearest neighbours in a rotating cloud of points", 436, LOOP, 6.5, hero),
     ("pipeline", "RAG Smart QA: question, keyword and meaning search, re-rank, answer", 292, 9, 8, pipeline),
-    ("kolam", "A kolam drawn in one continuous line", 264, 20, 17, kolam),
 ):
     drawing = Drawing(name, title, 880, h, dur, still_at)
     drawing.build = fn
